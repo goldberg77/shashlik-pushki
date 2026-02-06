@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админпанель — Шашлыки у Пушки</title>
+    <link rel="stylesheet" href="admin_panel.css">
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container header-content">
+            <div class="brand">
+                <span class="brand-icon">👨‍🍳</span>
+                <div class="brand-text">
+                    <div class="brand-title">Админ-панель повара</div>
+                    <div class="brand-subtitle">Шашлыки у Пушки</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="ghost-btn" id="enableSoundBtn">Включить звук</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-grid">
+        <section class="card summary">
+            <h2>Сводка</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-label">Всего позиций</div>
+                    <div class="summary-value" id="totalCount">8</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">В стоп‑листе</div>
+                    <div class="summary-value danger" id="stoppedCount">2</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Доступно</div>
+                    <div class="summary-value ok" id="availableCount">6</div>
+                </div>
+            </div>
+            <section class="card avg-check">
+                <h2>Средний чек</h2>
+                <div class="avg-top" id="avgTop"></div>
+                <div class="avg-row">
+                  <div>
+                    <div class="avg-label">Сегодня</div>
+                    <div class="avg-value" id="avgToday">0 ₽</div>
+                  </div>
+                  <div>
+                    <div class="avg-label">Вчера</div>
+                    <div class="avg-value muted" id="avgYesterday">0 ₽</div>
+                  </div>
+                </div>
+                <div class="avg-change" id="avgChange">—</div>
+                <div class="avg-chart" id="avgChart"></div>
+              </section>
+              
+        </section>
+
+        <section class="card stoplist">
+            <div class="card-header">
+                <h2>Стоп‑лист</h2>
+                <div class="filters">
+                    <button class="chip active" data-filter="all">Все</button>
+                    <button class="chip" data-filter="available">Только в наличии</button>
+                    <button class="chip" data-filter="stopped">Только в стоп‑листе</button>
+                </div>
+            </div>
+
+            <div class="list">
+                <article class="list-row">
+                    <div class="item-info">
+                        <div class="item-icon">🥩</div>
+                        <div>
+                            <div class="item-title">Шашлык из свинины</div>
+                            <div class="item-subtitle">450₽ • Мясо</div>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <span class="status-tag ok">В наличии</span>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </article>
+
+                <article class="list-row">
+                    <div class="item-info">
+                        <div class="item-icon">🍖</div>
+                        <div>
+                            <div class="item-title">Шашлык из баранины</div>
+                            <div class="item-subtitle">550₽ • Мясо</div>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <span class="status-tag danger">Стоп‑лист</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </article>
+
+                <article class="list-row">
+                    <div class="item-info">
+                        <div class="item-icon">🍗</div>
+                        <div>
+                            <div class="item-title">Шашлык из курицы</div>
+                            <div class="item-subtitle">350₽ • Мясо</div>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <span class="status-tag ok">В наличии</span>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </article>
+
+                <article class="list-row">
+                    <div class="item-info">
+                        <div class="item-icon">🍄</div>
+                        <div>
+                            <div class="item-title">Овощи на гриле</div>
+                            <div class="item-subtitle">250₽ • Гарниры</div>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <span class="status-tag danger">Стоп‑лист</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <section class="card info">
+            <h2>Подсказки повару</h2>
+            <ul>
+                <li>Добавляй позиции в стоп‑лист, если ингредиентов нет.</li>
+                <li>Стоп‑лист скрывает товары в основном меню и заказах.</li>
+                <li>После пополнения — снимай позицию со стоп‑листа.</li>
+            </ul>
+        </section>
+    </main>
+    <section class="card orders">
+        <div class="card-header">
+          <h2>Новые заказы</h2>
+          <button class="ghost-btn" id="clearOrdersBtn">Очистить</button>
+          <div class="filters">
+            <button class="chip" data-order-filter="new">Новые</button>
+            <button class="chip" data-order-filter="done">Выполненные</button>
+          </div>
+          
+        </div>
+        <div class="orders-list" id="ordersList">
+          <p class="muted">Пока заказов нет</p>
+        </div>
+      </section>
+      
+    <footer class="admin-footer">
+        <div class="container">
+            <span>Панель управления кухней • версия 1.0</span>
+        </div>
+    </footer>
+    <script src="admin_panel.js"></script>
+</body>
+</html>

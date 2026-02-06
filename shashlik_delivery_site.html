@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <title>Шашлыки у Пушки - Доставка</title>
+</head>
+
+<body>
+    <header>
+
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Шашлыки у Пушки</div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Главная</a></li>
+                        <li><a href="#" class="nav-link" data-page="menu">Меню</a></li>
+                        <li><a href="#" class="nav-link cart-btn" data-page="cart">
+                                🛒 Корзина
+                                <span class="cart-count">0</span>
+                            </a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>Шашлыки у Пушки</h1>
+            <p>Легендарные шашлыки с доставкой на дом</p>
+            <a href="#" class="btn nav-link" data-page="menu">Посмотреть меню</a>
+        </div>
+
+        <div class="container">
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Быстрая доставка</h3>
+                    <p>Доставим горячие шашлыки за 30-40 минут</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3>Свежее мясо</h3>
+                    <p>Только качественное мясо и проверенные поставщики</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🍳</div>
+                    <h3>Опытные повара</h3>
+                    <p>Мастера с 15-летним стажем приготовления шашлыков</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💯</div>
+                    <h3>Гарантия качества</h3>
+                    <p>Вернем деньги, если вам не понравится</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="menu" class="page">
+        <div class="container">
+            <h2 class="section-title">Наше меню</h2>
+            <div class="menu-grid" id="menuGrid">
+            </div>
+        </div>
+    </div>
+
+    <div id="cart" class="page">
+        <div class="container cart-page">
+            <h2 class="section-title">Корзина</h2>
+            <div id="cart-content">
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h3>Ваша корзина пуста</h3>
+                    <p>Добавьте вкусные шашлыки из меню</p>
+                    <a href="#" class="btn" id="goToMenuBtn" style="margin-top: 20px;">
+                        Перейти в меню
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="order" class="page">
+        <form id="orderForm">
+            <h2>Оформление заказа</h2>
+            <label for="name">Имя:</label>
+            <input id="name" name="name" type="text" required>
+            <label for="Phone">Телефон:</label>
+            <input id="Phone" name="phone" type="tel" inputmode="tel"
+            title="Введите номер телефона (например, +7 999 123-45-67)" required>
+                 <label for="Address">Адрес:</label>
+            <input id="Address" name="address" type="text" required>
+            <button type="submit" class="btn">Перейти к оплате</button>
+            <!-- Модальное окно оплаты -->
+            <div id="paymentModal" class="modal">
+                <div class="modal-content">
+                    <h2>Оплата заказа</h2>
+
+                    <p id="paymentAmount"></p>
+
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="modalPayment" value="Картой онлайн" checked>
+                            💳 Банковская карта
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="modalPayment" value="Наличными курьеру">
+                            💵 Наличными курьеру
+                        </label>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button class="btn cancel-btn" id="cancelPayment" type="button">Отмена</button>
+                        <button class="btn pay-btn" id="confirmPayment" type="button">Оплатить</button>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Шашлыки у Пушки. Все права защищены.</p>
+            <p>Телефон: +7 (495) 123-45-67 | Email: info@shashlik-pushka.ru</p>
+        </div>
+    </footer>
+    <script src="index.js" defer></script>
+</body>
+
+</html>

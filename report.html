@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Отчет за смену — Шашлыки у Пушки</title>
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body>
+  <header class="report-header">
+    <div class="container">
+      <div class="title">Отчет за смену</div>
+      <div class="subtitle">Шашлыки у Пушки</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="grid">
+        <div class="stat">
+          <div class="stat-label">Заказов всего</div>
+          <div class="stat-value" id="totalOrders">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Средний чек</div>
+          <div class="stat-value" id="avgCheck">0 ₽</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Выручка</div>
+          <div class="stat-value" id="totalRevenue">0 ₽</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>ТОП блюда</h2>
+      <div id="topItems" class="list">Нет данных</div>
+    </section>
+
+    <section class="card">
+      <h2>Заказы за смену</h2>
+      <div id="ordersList" class="orders">Нет данных</div>
+    </section>
+  </main>
+
+  <script src="report.js"></script>
+</body>
+</html>
